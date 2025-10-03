@@ -1,0 +1,41 @@
+This problem gave you 2 choices:
+1. A single trip ticket costs x dollars and allows you to take a single trip. 
+2. A day pass costs y dollars and allows you unlimited travel for the day.
+Therefore, we have only 2 valid ways of travelling on day a[i]:
+ONLY using single-trip tickets or ONLY using the day pass. 
+The reason for this is that there is no point in buying a single-trip ticket when you have already purchased a day pass, which gives you an infinite number of trips for the cost of y.
+Therefore, we can take the minimum of the 2 costs and add it to our answer:
+Cost for day i using single tickets: x * a[i]
+Cost for day i using the pass: y
+=> We have: min(x * a[i], y)
+
+Code:
+#include <bits/stdc++.h>
+using namespace std;
+
+#define INF 0x3f3f3f3f
+#define fast ios_base::sync_with_stdio(0);cin.tie(0);cout.tie(0)
+#define ll long long
+#define se second
+#define fi first
+#define pb push_back
+#define lcm(x, y) x/__gcd(x, y) * y
+#define Pair pair<long long, long long>
+void init() {freopen("TOURIST.INP","r",stdin); freopen("TOURIST.OUT","w",stdout);}
+const int mod = 1e9 + 7;
+const int maxn = 1e6 + 5;
+
+int main()
+{
+    fast;
+    ll n, x , y;
+    cin >> n >> x >> y;
+    ll ans = 0, a;
+    for(ll i = 1; i <= n; i++)
+    {
+        cin >> a;
+        ans += min(x * a, y);
+    }
+    cout << ans << '\n';
+    return 0;
+}
